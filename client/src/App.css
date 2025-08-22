@@ -1,0 +1,862 @@
+/* ====== FUNDAL FIX LA ZOOM - PE ELEMENTELE DE BAZĂ ====== */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  /* Fundalul default (GIF) */
+  background-image: url('./assets/harta-ezgif.com-video-to-gif-converter.gif');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  transition: background-image 0.3s ease;
+}
+
+/* Clasa pentru fundal static - aplicată cu JavaScript */
+html.static-bg, 
+body.static-bg, 
+#root.static-bg {
+  background-image: url('./assets/fundalStatic.png');
+}
+
+/* ====== TOATE CONTAINERELE SUNT TRANSPARENTE ====== */
+.app-container,
+.traseu-page-container,
+.profil-page-container {
+  background: transparent !important;
+}
+
+/* ====== UNIVERSAL BG TOGGLE ====== */
+.universal-bg-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 10px 18px;
+  color: rgb(205, 206, 169);
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(48, 48, 48, 0.2);
+  backdrop-filter: blur(5px);
+  background-color: rgba(65, 82, 65, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.universal-bg-toggle:hover {
+  transform: translateY(-2px);
+  background-color: rgba(65, 82, 65, 0.95);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* ====== LOGIN BOX ====== */
+/* ====== LOGIN BOX - ACTUALIZAT ====== */
+/* ====== CONTAINER PENTRU CENTRARE ====== */
+.login-box-container {
+  display: flex;
+  justify-content: center; /* Centrează orizontal */
+  align-items: center; /* Centrează vertical */
+  min-height: 100vh; /* Ocupă toată înălțimea viewport-ului */
+  width: 100%;
+  padding: 20px; /* Puțin padding pentru ecrane mici */
+  box-sizing: border-box;
+}
+
+/* ====== LOGIN BOX - ACTUALIZAT ====== */
+.login-box {
+  background-color: white;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+  width: 300px;
+  height: 280px; /* Mărită înălțimea pentru elementele noi */
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  /* Nu mai e nevoie de position absolute sau transform */
+}
+
+.input,
+.login-btn {
+  display: block;
+  width: calc(100% - 20px);
+  margin-bottom: 10px;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  transition: opacity 0.5s ease;
+}
+
+.login-btn {
+  background-color: #3b1702;
+  color: white;
+  cursor: pointer;
+  margin-top: 10px; /* Spațiu suplimentar deasupra butonului */
+}
+
+.login-btn:hover {
+  background-color: #2f180a;
+}
+
+/* ====== TEXT PAROLĂ UITATĂ - LA STÂNGA, MIC ====== */
+.forgot-text {
+  font-size: 0.55rem; /* Mai mic decât textul normal */
+  text-align: right; /* Aliniat la stânga */
+  margin: 3px 0 0 0; /* Spacing mic */
+  color: #666;
+}
+
+.forgot-link {
+  color: #72773f;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.forgot-link:hover {
+  color: #737a30;
+  text-decoration: underline;
+}
+
+/* ====== TEXT ÎNREGISTRARE - CENTRAT, MAI JOS ====== */
+.register-text {
+  font-size: 0.9rem; /* Păstrez dimensiunea ta originală */
+  text-align: center; /* Centrat */
+  margin: 24px 0 0 0; /* Spațiu mai mare deasupra */
+  color: #555;
+}
+
+.register-link {
+  color: #72773f;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.register-link:hover {
+  color: #737a30;
+  text-decoration: underline;
+}
+
+/* ====== ANIMAȚIE LOGIN ====== */
+.corner {
+  position: absolute;
+  width: 50%;
+  height: 50%;
+  background: white;
+  z-index: 2;
+  transition: transform 0.5s ease;
+  pointer-events: none;
+}
+
+.corner.left {
+  top: 0;
+  left: 0;
+}
+
+.corner.right {
+  top: 0;
+  right: 0;
+}
+
+.login-box.animating .corner.left {
+  transform: translate(-100%, -100%);
+}
+
+.login-box.animating .corner.right {
+  transform: translate(100%, -100%);
+}
+
+.half-fold {
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  background: white;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  transition: transform 0.5s ease 1s;
+  pointer-events: none;
+}
+
+.login-box.animating .half-fold {
+  transform: translateX(100%);
+}
+
+.final-plane {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  transform: translate(-50%, -50%);
+  animation: flyPlane 2s forwards;
+  z-index: 10;
+}
+
+@keyframes flyPlane {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(500px, -300px) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+/* ====== WELCOME PAGE ====== */
+.app-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  max-height: none;
+  box-sizing: border-box;
+  font-family: 'Handlee', cursive;
+  position: relative;
+  transition: all 0.5s ease;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+/* ====== LOGO ÎN COLȚUL STÂNG SUS ====== */
+.corner-logo {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1000;
+  max-width: 100px;
+  max-height: 100px;
+}
+
+.corner-logo .logo-image {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* ====== BUTOANE ÎN COLȚUL DREPT SUS PENTRU WELCOME ====== */
+.corner-buttons {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 1000;
+  flex-wrap: wrap;
+  max-width: 200px;
+}
+
+.toggle-bg-btn,
+.logout-btn {
+  padding: 8px 14px;
+  color: rgb(205, 206, 169);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 8px rgba(48, 48, 48, 0.2);
+  backdrop-filter: blur(5px);
+  white-space: nowrap;
+}
+
+.toggle-bg-btn {
+  background-color: rgba(65, 82, 65, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.toggle-bg-btn:hover {
+  transform: translateY(-2px);
+  background-color: rgba(65, 82, 65, 0.95);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.logout-btn {
+  background-color: rgba(23, 31, 61, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.logout-btn:hover {
+  transform: translateY(-2px);
+  background-color: rgba(47, 47, 48, 0.95);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* ====== CONȚINUT CENTRAL ====== */
+.welcome-content {
+  backdrop-filter: blur(12px);
+  background: rgba(45, 54, 46, 0.45);
+  border-radius: 20px;
+  padding: 50px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  color: rgb(219, 214, 173);
+  text-align: center;
+  max-width: 650px;
+  width: 90%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  animation: fadeInUp 0.8s ease forwards;
+  opacity: 0;
+  transform: translateY(20px);
+  box-sizing: border-box;
+  margin: 140px auto 40px auto;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.welcome-title {
+  font-size: 2.4rem;
+  margin-bottom: 90px;
+  font-weight: bold;
+  text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.5);
+}
+
+.button-group {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  max-width: 100%;
+}
+
+.button-group button {
+  background: linear-gradient(135deg, #161e44, #264a1c);
+  color: rgb(219, 214, 173);
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 14px 26px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+.button-group button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+}
+
+/* ====== FORMULAR TRASEU ====== */
+.traseu-page-container {
+  position: relative;
+  width: 100vw;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.traseu-page-container .app-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 80px 20px 20px 20px;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.traseu-page-container .app-container h2 {
+  text-align: center;
+  color: white;
+  font-size: 32px;
+  margin-bottom: 20px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+  padding: 0;
+  background: none;
+}
+
+.form-traseu {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  padding: 50px;
+  border-radius: 30px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px 45px;
+  position: relative;
+  width: 100%;
+  max-width: min(1000px, 90vw);
+  max-height: 80vh;
+  overflow-y: auto;
+  border: none;
+  opacity: 1;
+  z-index: 100;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.form-title {
+  grid-column: span 2;
+  text-align: center;
+  color: #4b4b4b;
+  font-size: 26px;
+  font-weight: 600;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 15px;
+  margin-bottom: 25px;
+}
+
+.form-traseu > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-traseu label {
+  display: block;
+  color: #333;
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.input,
+.form-traseu select,
+.form-traseu input[type="date"],
+.form-traseu input[type="number"] {
+  width: 100%;
+  padding: 14px 18px;
+  border: 2px solid #e0e0e0;
+  border-radius: 15px;
+  font-size: 15px;
+  background-color: #ffffff !important;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  min-height: 50px;
+  opacity: 1;
+}
+
+.input:focus,
+.form-traseu select:focus,
+.form-traseu input[type="date"]:focus,
+.form-traseu input[type="number"]:focus {
+  border-color: #7f5eff;
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(127, 94, 255, 0.2);
+  outline: none;
+}
+
+.generate-button {
+  grid-column: span 2;
+  background: linear-gradient(135deg, #161e44, #264a1c);
+  color: white;
+  padding: 18px 40px;
+  border: none;
+  border-radius: 25px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 30px;
+  justify-self: center;
+  width: 60%;
+}
+
+.generate-button:hover {
+  background: linear-gradient(135deg, #161e44, #264a1c);
+  box-shadow: 0 8px 25px rgba(47, 45, 94, 0.4);
+  transform: translateY(-2px);
+}
+
+.tipuri-container {
+  grid-column: span 2;
+}
+
+.tipuri-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 15px;
+  border: 1px solid #e0e0e0;
+  border-radius: 15px;
+  background-color: #f9f9f9;
+}
+
+.tip-button {
+  padding: 10px 18px;
+  border-radius: 25px;
+  border: 1px solid #ccc;
+  background-color: white;
+  color: #333;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.tip-button.selected {
+  background-color: #7f5eff;
+  color: white;
+  border: 2px solid #7f5eff;
+}
+
+.tipuri-info {
+  color: #666;
+  font-size: 13px;
+  margin-top: 8px;
+  display: block;
+}
+
+.info-box {
+  background-color: #e7f3ff;
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  border: 1px solid #b3d9ff;
+}
+
+.reset-button {
+  background-color: #6c757d;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+/* ====== PROFIL USER ====== */
+.profil-page-container {
+  min-height: 100vh;
+  width: 100vw;
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.profil-container {
+  max-width: min(1200px, 95vw);
+  margin: 0 auto;
+  padding: 2rem;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+}
+
+.profil-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+  color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 123, 255, 0.2);
+}
+
+.profil-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  object-fit: cover;
+}
+
+.profil-header h2 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.profil-header p {
+  margin: 0.25rem 0 0 0;
+  opacity: 0.9;
+  font-size: 1rem;
+}
+
+.profil-descriere, .profil-harta, .profil-locuri-vizitate, .profil-recomandari {
+  margin-bottom: 3rem;
+}
+
+.profil-descriere h3, .profil-harta h3, .profil-locuri-vizitate h3, .profil-recomandari h3 {
+  color: #333;
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid #ff0000;
+  padding-bottom: 0.5rem;
+}
+
+.profil-harta .leaflet-container {
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  border: 1px solid #dee2e6;
+  max-width: 100%;
+  max-height: 400px;
+  box-sizing: border-box;
+}
+
+.profil-recomandari > div > div,
+.profil-locuri-vizitate > div > div {
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.profil-recomandari > div > div:hover,
+.profil-locuri-vizitate > div > div:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.stat-box {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border: 1px solid #dee2e6;
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  min-width: 150px;
+}
+
+.stat-box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.stat-box h4 {
+  margin: 0 0 0.5rem 0;
+  color: #495057;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 768px) {
+  .universal-bg-toggle {
+    top: 15px;
+    right: 15px;
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+
+  .corner-logo {
+    top: 5px;
+    left: 5px;
+  }
+  
+  .corner-logo .logo-image {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .corner-buttons {
+    top: 5px;
+    right: 5px;
+    gap: 6px;
+    flex-direction: row;
+  }
+  
+  .toggle-bg-btn,
+  .logout-btn {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+  
+  .app-container {
+    padding: 10px;
+    min-height: 100vh;
+    align-items: flex-start;
+  }
+  
+  .welcome-content {
+    padding: 25px 15px;
+    max-width: calc(100vw - 20px);
+    width: calc(100% - 20px);
+    margin: 100px auto 20px auto;
+  }
+  
+  .welcome-title {
+    font-size: 1.8rem;
+    margin-bottom: 60px;
+  }
+  
+  .button-group {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .traseu-page-container .app-container {
+    padding: 20px 10px;
+  }
+
+  .form-traseu {
+    grid-template-columns: 1fr;
+    padding: 25px 15px;
+    gap: 20px;
+    max-width: 95vw;
+    max-height: 85vh;
+  }
+
+  .generate-button {
+    width: 100%;
+  }
+
+  .tipuri-container {
+    grid-column: span 1;
+  }
+
+  .traseu-page-container .app-container h2 {
+    font-size: 22px;
+    margin-bottom: 15px;
+  }
+
+  .form-title {
+    font-size: 20px;
+  }
+
+  .profil-container {
+    padding: 1rem;
+    max-width: 95vw;
+  }
+  
+  .profil-header {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .profil-descriere > div {
+    flex-direction: column;
+    gap: 1rem !important;
+  }
+  
+  .stat-box {
+    min-width: auto;
+  }
+}
+
+/* ====== FORCE SCROLL PENTRU DEBUGGING ====== */
+body, html {
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  max-width: 100vw;
+}
+
+/* ====== SCROLL BAR STYLING ====== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* Pentru Firefox */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.3) rgba(0, 0, 0, 0.1);
+}
+
+/* ====== FINAL CATCH-ALL FIXES ====== */
+html,
+body,
+#root,
+.app,
+.app-container,
+.traseu-page-container,
+.profil-page-container {
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  max-width: 100vw !important;
+  box-sizing: border-box !important;
+}
+
+/* Previne overflow horizontal pentru toate elementele */
+* {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/*rEGISTER*/
+.register-box {
+  background-color: white;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+  width: 300px;
+  height: 390px; /* Puțin mai înalt decât login-box pentru câmpurile extra */
+  text-align: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+}
+
+/* ====== REGISTER BUTTON - SIMILAR CU LOGIN BUTTON ====== */
+.register-btn {
+  display: block;
+  width: calc(100% - 20px);
+  margin-bottom: 10px;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  transition: opacity 0.5s ease;
+  background-color: #3b1702;
+  color: white;
+  cursor: pointer;
+  margin-top: 10px; /* Spațiu suplimentar deasupra butonului */
+}
+
+.register-btn:hover {
+  background-color: #2f180a;
+}
+
+/* Stiluri pentru starea disabled (loading) */
+.register-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  background-color: #6c757d;
+}
